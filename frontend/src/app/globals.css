@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0b0e14;
+  --bg-card: #121723;
+  --border-subtle: #1f2937;
+  --accent-indigo: #4f7cff;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: #e5e7eb;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}

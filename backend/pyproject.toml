@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphadesk-backend"
+version = "0.1.0"
+description = "AlphaDesk AI — Personal Multi-Agent Trading Platform Backend"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "pydantic==2.10.4",
+  "pydantic-settings==2.7.1",
+  "sqlalchemy==2.0.36",
+  "psycopg[binary]==3.2.3",
+  "alembic==1.14.0",
+  "redis==5.2.1",
+  "cryptography==44.0.0",
+  "pyotp==2.9.0",
+  "pyjwt==2.10.1",
+  "argon2-cffi==23.1.0",
+  "httpx==0.28.1",
+  "kiteconnect==5.0.1",
+  "pandas==2.2.3",
+  "numpy==2.1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.4",
+  "pytest-asyncio==0.25.0",
+  "pytest-cov==6.0.0",
+  "hypothesis==6.122.3",
+  "ruff==0.8.4",
+  "black==24.10.0",
+  "mypy==1.14.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
